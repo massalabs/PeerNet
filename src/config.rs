@@ -47,6 +47,10 @@ pub struct PeerNetConfiguration<
     pub max_message_size: usize,
     /// Size of send data channel
     pub send_data_channel_size: usize,
+    /// Bytes that may wait in the send data channels of one peer, both priorities together:
+    /// `try_send` refuses a message past it. A message larger than this by itself is still taken
+    /// when nothing waits. `usize::MAX`: only the number of messages is bounded.
+    pub send_data_channel_max_bytes: usize,
     /// Number of bytes we can read/write in `rate_time_window`
     pub rate_limit: u64,
     /// Window of time we wait between each read/write
@@ -81,6 +85,7 @@ impl<
             peers_categories: HashMap::new(),
             max_message_size: 1048576000,
             send_data_channel_size: 10000,
+            send_data_channel_max_bytes: usize::MAX,
             default_category_info: PeerNetCategoryInfo {
                 max_in_connections: 0,
                 max_in_connections_per_ip: 0,

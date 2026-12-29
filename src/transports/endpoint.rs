@@ -48,6 +48,15 @@ impl Endpoint {
         }
     }
 
+    pub(crate) fn get_data_channel_max_bytes(&self) -> usize {
+        match self {
+            Endpoint::Tcp(TcpEndpoint { config, .. }) => config.data_channel_max_bytes,
+            Endpoint::Quic(QuicEndpoint { .. }) => usize::MAX,
+            #[cfg(feature = "testing")]
+            Endpoint::MockEndpoint(_) => usize::MAX,
+        }
+    }
+
     pub fn try_clone(&self) -> PeerNetResult<Endpoint> {
         match self {
             Endpoint::Tcp(endpoint) => Ok(Endpoint::Tcp(endpoint.try_clone()?)),

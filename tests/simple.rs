@@ -46,6 +46,7 @@ fn simple() {
         message_handler: DefaultMessagesHandler {},
         peers_categories: HashMap::default(),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         max_message_size: 10000,
         rate_bucket_size: 60 * 1024,
         rate_limit: 10000,
@@ -105,6 +106,7 @@ fn simple_no_place() {
         message_handler: DefaultMessagesHandler {},
         peers_categories: HashMap::default(),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         max_message_size: 1048576000,
         rate_bucket_size: 60 * 1024,
         rate_limit: 10000,
@@ -164,6 +166,7 @@ fn simple_no_place_after_handshake() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         message_handler: DefaultMessagesHandler {},
         peers_categories: HashMap::default(),
         default_category_info: PeerNetCategoryInfo {
@@ -235,6 +238,7 @@ fn simple_with_category() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         optional_features: PeerNetFeatures::default(),
         message_handler: DefaultMessagesHandler {},
         peers_categories,
@@ -293,6 +297,7 @@ fn two_peers_tcp() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         peers_categories: HashMap::default(),
         default_category_info: PeerNetCategoryInfo {
             max_in_connections: 10,
@@ -333,6 +338,7 @@ fn two_peers_tcp() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         message_handler: DefaultMessagesHandler {},
         peers_categories: HashMap::default(),
         default_category_info: PeerNetCategoryInfo {

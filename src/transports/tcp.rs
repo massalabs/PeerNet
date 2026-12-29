@@ -69,6 +69,7 @@ pub struct TcpConnectionConfig {
     pub rate_time_window: Duration,
     pub rate_bucket_size: u64,
     pub data_channel_size: usize,
+    pub data_channel_max_bytes: usize,
     pub max_message_size: usize,
     pub write_timeout: Duration,
     pub read_timeout: Duration,
@@ -91,6 +92,7 @@ impl Default for TcpConnectionConfig {
             rate_bucket_size: 10 * 1024,
             max_message_size: 100000,
             data_channel_size: 10000,
+            data_channel_max_bytes: usize::MAX,
             write_timeout: Duration::from_secs(7),
             read_timeout: Duration::from_secs(7),
         }

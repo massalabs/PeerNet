@@ -58,6 +58,7 @@ fn check_multiple_connection_refused() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         peers_categories: HashMap::default(),
         default_category_info: PeerNetCategoryInfo {
             max_in_connections: 1,
@@ -91,6 +92,7 @@ fn check_multiple_connection_refused() {
         context: context2,
         max_in_connections: 10,
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         init_connection_handler: DefaultInitConnection {},
         optional_features: PeerNetFeatures::default(),
         message_handler: DefaultMessagesHandler {},
@@ -137,6 +139,7 @@ fn check_multiple_connection_refused() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         message_handler: DefaultMessagesHandler {},
         peers_categories: HashMap::default(),
         default_category_info: PeerNetCategoryInfo {
@@ -185,6 +188,7 @@ fn check_too_much_in_refuse() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         init_connection_handler: DefaultInitConnection {},
         optional_features: PeerNetFeatures::default(),
         message_handler: DefaultMessagesHandler {},
@@ -220,6 +224,7 @@ fn check_too_much_in_refuse() {
         context: context2,
         max_in_connections: 10,
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         init_connection_handler: DefaultInitConnection {},
         optional_features: PeerNetFeatures::default(),
         max_message_size: 1048576000,
@@ -260,6 +265,7 @@ fn check_too_much_in_refuse() {
         context: context3,
         max_in_connections: 10,
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         init_connection_handler: DefaultInitConnection {},
         optional_features: PeerNetFeatures::default(),
         message_handler: DefaultMessagesHandler {},
@@ -328,6 +334,7 @@ fn check_multiple_connection_refused_in_category() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         optional_features: PeerNetFeatures::default(),
         message_handler: DefaultMessagesHandler {},
         peers_categories,
@@ -367,6 +374,7 @@ fn check_multiple_connection_refused_in_category() {
         rate_limit: 10000,
         rate_time_window: Duration::from_secs(1),
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         optional_features: PeerNetFeatures::default(),
         message_handler: DefaultMessagesHandler {},
         peers_categories: HashMap::default(),
@@ -415,6 +423,7 @@ fn check_multiple_connection_refused_in_category() {
             max_out_connections: 10,
         },
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
         _phantom: std::marker::PhantomData,
     };
 
@@ -468,6 +477,7 @@ fn max_message_size() {
         },
         _phantom: std::marker::PhantomData,
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
     };
 
     let mut manager: PeerNetManager<
@@ -495,6 +505,7 @@ fn max_message_size() {
             rate_bucket_size: 60 * 1024,
             rate_limit: 10000,
             data_channel_size: 1000,
+            data_channel_max_bytes: usize::MAX,
             max_message_size: 10,
             read_timeout: Duration::from_secs(10),
             write_timeout: Duration::from_secs(10),
@@ -568,6 +579,7 @@ fn send_timeout() {
         },
         _phantom: std::marker::PhantomData,
         send_data_channel_size: 1000,
+        send_data_channel_max_bytes: usize::MAX,
     };
 
     let mut manager: PeerNetManager<
@@ -596,6 +608,7 @@ fn send_timeout() {
             rate_bucket_size: 60 * 1024,
             rate_limit: 100,
             data_channel_size: 1000,
+            data_channel_max_bytes: usize::MAX,
             max_message_size: 9000000,
             read_timeout: Duration::from_secs(10),
             write_timeout: Duration::from_secs(10),
