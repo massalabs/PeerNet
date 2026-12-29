@@ -61,6 +61,7 @@ impl<R: Rng> TestParameters<R> {
             // Constants
             max_in_connections: 10,
             send_data_channel_size: 1000,
+            send_data_channel_max_bytes: usize::MAX,
             max_message_size: 1048576000,
             default_category_info: PeerNetCategoryInfo {
                 max_in_connections: 10,
